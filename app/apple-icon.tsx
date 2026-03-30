@@ -10,19 +10,19 @@ export default function AppleIcon() {
         style={{
           width: "100%",
           height: "100%",
-          background: "#0a0a0a",
+          background: "#0c0a12",
           borderRadius: 24,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          border: "4px solid #D4AF37",
-          color: "#D4AF37",
+          border: "4px solid #e879f9",
+          color: "#faf5ff",
           fontSize: 72,
           fontFamily: "serif",
           fontWeight: 600,
         }}
       >
-        S
+        M
       </div>
     ),
     { ...size }

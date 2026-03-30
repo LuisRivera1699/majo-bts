@@ -18,6 +18,8 @@ export interface Gift {
   totalCost: number;
   type?: GiftType;
   purchaseLink?: string;
+  /** Solo aplica a type contribution: landing a pantalla completa si es el único regalo. */
+  isSingleFundraiser?: boolean;
   createdAt: Timestamp;
   updatedAt: Timestamp;
 }
@@ -42,11 +44,6 @@ export interface Contribution {
   createdAt: Timestamp;
 }
 
-export const PAYMENT_METHODS = [
-  "Yape Sofía",
-  "Yape Luis",
-  "Interbank Soles",
-  "Interbank dólares",
-] as const;
+export const PAYMENT_METHODS = ["Yape/Plin Majo"] as const;
 
 export type PaymentMethod = (typeof PAYMENT_METHODS)[number];

@@ -34,7 +34,7 @@ export function GiftsSection() {
   return (
     <section
       id="lista"
-      className="relative py-20 sm:py-28 px-4 bg-disco-black overflow-hidden"
+      className="relative py-20 sm:py-28 px-4 bg-campaign-void overflow-hidden"
     >
       <StarBurst
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] opacity-[0.03] pointer-events-none"
@@ -42,16 +42,16 @@ export function GiftsSection() {
       />
       <div className="relative max-w-6xl mx-auto">
         <motion.h2
-          className="font-display text-3xl sm:text-4xl text-disco-gold text-center mb-12"
+          className="font-display text-3xl sm:text-4xl text-campaign-accent text-center mb-12"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.1 }}
         >
-          Mi lista de deseos
+          Meta y regalos
         </motion.h2>
 
         {loading && (
-          <p className="text-center font-body text-disco-silver">
+          <p className="text-center font-body text-campaign-muted">
             Cargando lista...
           </p>
         )}
@@ -61,8 +61,8 @@ export function GiftsSection() {
           </p>
         )}
         {!loading && !error && gifts.length === 0 && (
-          <p className="text-center font-body text-disco-silver">
-            Pronto agregaré mis deseos aquí.
+          <p className="text-center font-body text-campaign-muted">
+            Pronto habrá novedades aquí.
           </p>
         )}
         {!loading && !error && gifts.length > 0 && (

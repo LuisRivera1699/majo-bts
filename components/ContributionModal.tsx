@@ -33,7 +33,7 @@ export function ContributionModal({ gift, onClose }: ContributionModalProps) {
     defaultValues: {
       name: "",
       amount: undefined,
-      paymentMethod: undefined,
+      paymentMethod: "Yape/Plin Majo",
       proof: undefined,
       message: "",
     },
@@ -128,30 +128,14 @@ export function ContributionModal({ gift, onClose }: ContributionModalProps) {
                 <p className="font-body text-disco-silver mb-4">
                   Puedes realizar tu aporte mediante:
                 </p>
-                <ul className="bg-disco-black rounded-xl p-4 mb-6 space-y-3 font-body text-disco-goldLight text-sm border border-disco-gold/20">
-                  <li>
-                    <strong>Yape/Plin Sofía:</strong> 955170938
-                  </li>
-                  <li>
-                    <strong>Yape/Plin Luis:</strong> 957329602
-                  </li>
-                  <li>
-                    <strong>Interbank Soles:</strong>
-                    <br />
-                    N° de cuenta: 8983271089114
-                    <br />
-                    CCI: 00389801327108911445
-                  </li>
-                  <li>
-                    <strong>Interbank dólares:</strong>
-                    <br />
-                    N° de cuenta: 2893407312123
-                    <br />
-                    CCI: 00328901340731212365
-                  </li>
-                </ul>
+                <div className="bg-disco-black rounded-xl p-4 mb-6 font-body text-disco-goldLight text-sm border border-disco-gold/20">
+                  <p>
+                    <strong>Yape/Plin Majo:</strong> 986539530
+                  </p>
+                </div>
 
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+                  <input type="hidden" {...register("paymentMethod")} />
                   <div>
                     <label
                       htmlFor="name"
@@ -192,33 +176,6 @@ export function ContributionModal({ gift, onClose }: ContributionModalProps) {
                     {errors.amount && (
                       <p className="mt-1 text-sm text-red-600">
                         {errors.amount.message}
-                      </p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="paymentMethod"
-                      className="block font-body text-sm font-medium text-disco-goldLight mb-1"
-                    >
-                      Método usado
-                    </label>
-                    <select
-                      id="paymentMethod"
-                      {...register("paymentMethod")}
-                      className="w-full rounded-xl border border-disco-silver/30 bg-disco-blackSoft border-disco-silver/20 px-4 py-2 font-body text-disco-goldLight placeholder:text-disco-silver/60 focus:border-disco-gold focus:outline-none focus:ring-1 focus:ring-disco-gold"
-                    >
-                      <option value="">Elige una opción</option>
-                      <option value="Yape Sofía">Yape Sofía</option>
-                      <option value="Yape Luis">Yape Luis</option>
-                      <option value="Interbank Soles">Interbank Soles</option>
-                      <option value="Interbank dólares">
-                        Interbank dólares
-                      </option>
-                    </select>
-                    {errors.paymentMethod && (
-                      <p className="mt-1 text-sm text-red-600">
-                        {errors.paymentMethod.message}
                       </p>
                     )}
                   </div>

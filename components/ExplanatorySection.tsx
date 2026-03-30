@@ -8,7 +8,7 @@ export function ExplanatorySection() {
   return (
     <motion.section
       id="explicacion"
-      className="relative py-20 sm:py-28 px-4 bg-disco-blackSoft overflow-hidden"
+      className="relative py-20 sm:py-28 px-4 bg-campaign-surface overflow-hidden"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.2 }}
@@ -18,10 +18,9 @@ export function ExplanatorySection() {
       <Sparkles className="absolute top-4 left-4 w-12 h-12 opacity-50" />
       <Sparkles className="absolute top-4 right-4 w-12 h-12 opacity-50 scale-x-[-1]" />
       <div className="relative max-w-2xl mx-auto text-center">
-        <p className="font-body text-disco-silver text-lg sm:text-xl leading-relaxed">
-          Para mi cumpleaños preparé una lista de cosas que me encantaría
-          recibir. Si quieres regalarme algo, las opciones perfectas están aquí
-          ✨
+        <p className="font-body text-campaign-muted text-lg sm:text-xl leading-relaxed">
+          El sueño de Majo es estar en el concierto de BTS. Acá puedes ver la
+          meta de la entrada y sumar con tu aporte. Cada sol cuenta.
         </p>
       </div>
     </motion.section>

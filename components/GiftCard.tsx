@@ -41,12 +41,12 @@ export function GiftCard({
 
   return (
     <motion.article
-      className="bg-disco-blackSoft rounded-2xl shadow-xl overflow-hidden flex flex-col h-full border border-disco-gold/30"
+      className="bg-campaign-surface rounded-2xl shadow-xl overflow-hidden flex flex-col h-full border border-campaign-accent/35"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
     >
-      <div className="relative aspect-[4/3] bg-disco-black">
+      <div className="relative aspect-[4/3] bg-campaign-void">
         <Image
           src={gift.imageUrl || PLACEHOLDER_IMAGE}
           alt={gift.name}
@@ -56,17 +56,17 @@ export function GiftCard({
         />
       </div>
       <div className="p-5 sm:p-6 flex flex-col flex-1">
-        <h3 className="font-display text-xl text-disco-goldLight mb-2">
+        <h3 className="font-display text-xl text-campaign-accentSoft mb-2">
           {gift.name}
         </h3>
-        <p className="font-body text-disco-silver text-sm mb-4 flex-1">
+        <p className="font-body text-campaign-muted text-sm mb-4 flex-1">
           {gift.description}
         </p>
 
         {isMultipleType ? (
           <div className="space-y-2 mt-auto">
             {purchaseCount > 0 && (
-              <p className="font-body text-disco-gold font-medium text-center py-2 mb-2">
+              <p className="font-body text-campaign-accent font-medium text-center py-2 mb-2">
                 {purchaseCount === 1
                   ? "Ya se ha comprado 1"
                   : `Ya se han comprado ${purchaseCount}`}
@@ -76,7 +76,7 @@ export function GiftCard({
               <button
                 type="button"
                 onClick={() => onCompre(gift)}
-                className="w-full rounded-xl bg-disco-gold text-disco-black font-body font-medium py-3 hover:bg-disco-goldLight transition-colors duration-300"
+                className="w-full rounded-xl bg-campaign-accent text-campaign-void font-body font-medium py-3 hover:bg-campaign-accentSoft transition-colors duration-300"
               >
                 Compré uno
               </button>
@@ -85,16 +85,16 @@ export function GiftCard({
         ) : isPurchaseType ? (
           <>
             {gift.totalCost > 0 && (
-              <p className="font-body text-disco-gold font-medium text-sm mb-3">
+              <p className="font-body text-campaign-accent font-medium text-sm mb-3">
                 Precio: S/ {gift.totalCost.toLocaleString("es-PE")}
               </p>
             )}
             {hasPurchase ? (
               <>
-                <p className="font-body text-disco-gold font-medium text-center py-2 mb-2">
+                <p className="font-body text-campaign-accent font-medium text-center py-2 mb-2">
                   Comprado ✨
                 </p>
-                <p className="font-body text-disco-silver text-sm text-center">
+                <p className="font-body text-campaign-muted text-sm text-center">
                   Este regalo ya fue comprado por uno de los amigos.
                 </p>
               </>
@@ -105,7 +105,7 @@ export function GiftCard({
                     href={gift.purchaseLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block w-full rounded-xl border border-disco-gold text-disco-gold font-body font-medium py-3 text-center hover:bg-disco-gold/10 transition-colors duration-300"
+                    className="block w-full rounded-xl border border-campaign-accent text-campaign-accent font-body font-medium py-3 text-center hover:bg-campaign-accent/10 transition-colors duration-300"
                   >
                     Ver en tienda
                   </a>
@@ -114,7 +114,7 @@ export function GiftCard({
                   <button
                     type="button"
                     onClick={() => onCompre(gift)}
-                    className="w-full rounded-xl bg-disco-gold text-disco-black font-body font-medium py-3 hover:bg-disco-goldLight transition-colors duration-300"
+                    className="w-full rounded-xl bg-campaign-accent text-campaign-void font-body font-medium py-3 hover:bg-campaign-accentSoft transition-colors duration-300"
                   >
                     Lo compré!
                   </button>
@@ -124,7 +124,7 @@ export function GiftCard({
           </>
         ) : (
           <>
-            <p className="font-body text-disco-silver text-sm mb-2">
+            <p className="font-body text-campaign-muted text-sm mb-2">
               {contributorCount === 1
                 ? "1 persona ha aportado"
                 : `${contributorCount} personas han aportado`}
@@ -135,14 +135,14 @@ export function GiftCard({
               className="mb-4"
             />
             {isComplete ? (
-              <p className="font-body text-disco-gold font-medium text-center py-2">
+              <p className="font-body text-campaign-accent font-medium text-center py-2">
                 Completado ✨
               </p>
             ) : onAportar ? (
               <button
                 type="button"
                 onClick={() => onAportar(gift)}
-                className="w-full rounded-xl bg-disco-gold text-disco-black font-body font-medium py-3 hover:bg-disco-goldLight transition-colors duration-300"
+                className="w-full rounded-xl bg-campaign-accent text-campaign-void font-body font-medium py-3 hover:bg-campaign-accentSoft transition-colors duration-300"
               >
                 Aportar
               </button>

@@ -22,12 +22,12 @@ export function Sparkles({ className = "", count = 6 }: SparklesProps) {
     >
       <defs>
         <linearGradient id="sparkleGold" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#F4E4BA" />
-          <stop offset="100%" stopColor="#D4AF37" />
+          <stop offset="0%" stopColor="#f5d0fe" />
+          <stop offset="100%" stopColor="#e879f9" />
         </linearGradient>
         <linearGradient id="sparkleSilver" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#E8E8E8" />
-          <stop offset="100%" stopColor="#C0C0C0" />
+          <stop offset="0%" stopColor="#ddd6fe" />
+          <stop offset="100%" stopColor="#b4a5d6" />
         </linearGradient>
       </defs>
       {sparkles.map((s, i) => (

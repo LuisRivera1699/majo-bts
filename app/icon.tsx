@@ -10,19 +10,19 @@ export default function Icon() {
         style={{
           width: "100%",
           height: "100%",
-          background: "#0a0a0a",
+          background: "#0c0a12",
           borderRadius: 6,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          border: "2px solid #D4AF37",
-          color: "#D4AF37",
+          border: "2px solid #e879f9",
+          color: "#faf5ff",
           fontSize: 16,
           fontFamily: "serif",
           fontWeight: 600,
         }}
       >
-        S
+        M
       </div>
     ),
     { ...size }

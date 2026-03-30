@@ -1,13 +1,5 @@
-import { Hero } from "@/components/Hero";
-import { ExplanatorySection } from "@/components/ExplanatorySection";
-import { GiftsSection } from "@/components/GiftsSection";
+import { HomePage } from "@/components/HomePage";
 
 export default function Home() {
-  return (
-    <div className="min-h-screen">
-      <Hero />
-      <ExplanatorySection />
-      <GiftsSection />
-    </div>
-  );
+  return <HomePage />;
 }

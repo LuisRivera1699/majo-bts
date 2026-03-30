@@ -13,6 +13,11 @@ const nextConfig = {
         hostname: "luisysofia.vercel.app",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "wallpapers.com",
+        pathname: "/**",
+      },
     ],
   },
 };

@@ -23,6 +23,7 @@ const giftSchema = z
     type: z.enum(["contribution", "purchase", "multiple"]),
     totalCost: z.number().min(0),
     purchaseLink: z.string().url().optional().or(z.literal("")),
+    isSingleFundraiser: z.boolean().optional(),
     image: z
       .custom<FileList>()
       .optional()
@@ -69,8 +70,13 @@ export function GiftFormModal({
           totalCost: gift.totalCost,
           type: gift.type ?? "contribution",
           purchaseLink: gift.purchaseLink ?? "",
+          isSingleFundraiser: gift.isSingleFundraiser ?? false,
         }
-      : { type: "contribution", purchaseLink: "" },
+      : {
+          type: "contribution",
+          purchaseLink: "",
+          isSingleFundraiser: false,
+        },
   });
 
   const giftType = watch("type");
@@ -104,6 +110,8 @@ export function GiftFormModal({
         purchaseLink: data.type === "purchase" && data.purchaseLink?.trim()
           ? data.purchaseLink.trim()
           : null,
+        isSingleFundraiser:
+          data.type === "contribution" && data.isSingleFundraiser === true,
       };
 
       if (isEdit && gift) {
@@ -167,6 +175,26 @@ export function GiftFormModal({
               <option value="multiple">Compra múltiple (varios pueden comprar uno)</option>
             </select>
           </div>
+          {giftType === "contribution" && (
+            <div className="flex items-start gap-3 rounded-xl border border-disco-gray/30 bg-white/80 px-3 py-3">
+              <input
+                id="isSingleFundraiser"
+                type="checkbox"
+                {...register("isSingleFundraiser")}
+                className="mt-1 rounded border-disco-gray/40"
+              />
+              <label
+                htmlFor="isSingleFundraiser"
+                className="font-body text-sm text-disco-deep cursor-pointer"
+              >
+                <span className="font-medium">Regalo único</span>
+                <span className="block text-disco-gray text-xs mt-0.5">
+                  Página de recaudación a pantalla completa (sin Hero ni scroll
+                  largo). Solo con un único regalo en la lista.
+                </span>
+              </label>
+            </div>
+          )}
           {giftType === "purchase" && (
             <div>
               <label className="block font-body text-sm font-medium text-disco-deep mb-1">

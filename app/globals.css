@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --background: #0a0a0a;
-  --foreground: #D4AF37;
+  --background: #0c0a12;
+  --foreground: #faf5ff;
 }
 
 /* Fallbacks para que siempre se vea contenido en móvil (p. ej. Android Chrome) */
@@ -21,9 +21,9 @@ html {
 }
 
 body {
-  color: #D4AF37;
+  color: #faf5ff;
   color: var(--foreground);
-  background: #0a0a0a;
+  background: #0c0a12;
   background: var(--background);
   min-height: 100%;
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
