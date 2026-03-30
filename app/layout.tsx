@@ -25,7 +25,7 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-const title = "Majo cumple el 10 de mayo | Entrada BTS";
+const title = "Majo Cumple | Entrada BTS";
 const description =
   "Ayudemos a Majo a cumplir su sueño: ir al concierto de BTS. Aquí puedes aportar para su entrada.";
 
